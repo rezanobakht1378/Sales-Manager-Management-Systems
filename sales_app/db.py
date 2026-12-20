@@ -2,6 +2,7 @@ import sqlite3
 from contextlib import contextmanager
 from .config import DB_PATH
 from .security import hash_password, verify_password
+from .config import INITIAL_ADMIN_USERNAME, INITIAL_ADMIN_PASSWORD
 
 @contextmanager
 def connect():
@@ -38,9 +39,9 @@ def init_db():
         CREATE INDEX IF NOT EXISTS idx_orders_employee ON orders(employee_id);
         """)
         if not c.execute("SELECT 1 FROM users LIMIT 1").fetchone():
-            salt, pw_hash = hash_password("ChangeMe123!")
+            salt, pw_hash = hash_password(INITIAL_ADMIN_PASSWORD)
             c.execute("INSERT INTO users(username,salt,password_hash) VALUES(?,?,?)",
-                      ("admin", salt, pw_hash))
+                      (INITIAL_ADMIN_USERNAME, salt, pw_hash))
 
 def login(username, password):
     with connect() as c:

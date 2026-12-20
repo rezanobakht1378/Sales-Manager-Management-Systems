@@ -1,14 +1,21 @@
 from pathlib import Path
 import os
-import sys
+from dotenv import load_dotenv
 
-APP_NAME = "SalesManager"
-DATA_DIR = Path(os.getenv("LOCALAPPDATA", Path.home())) / APP_NAME
-DB_PATH = DATA_DIR / "sales.db"
-IMAGE_DIR = DATA_DIR / "encrypted_images"
-KEY_PATH = DATA_DIR / "image.key"
-PROJECT_DIR = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent.parent))
-FONT_PATH = PROJECT_DIR / "assets" / "Vazirmatn-Regular.ttf"
-FONT_BOLD_PATH = PROJECT_DIR / "assets" / "Vazirmatn-Bold.ttf"
+PROJECT_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(PROJECT_DIR / ".env")
+
+APP_NAME = os.getenv("APP_NAME", "SalesManager")
+DEFAULT_DATA_DIR = Path(os.getenv("LOCALAPPDATA", Path.home())) / APP_NAME
+DATA_DIR = Path(os.getenv("DATA_DIR") or DEFAULT_DATA_DIR).expanduser()
+DB_PATH = Path(os.getenv("DB_PATH") or (DATA_DIR / "sales.db")).expanduser()
+IMAGE_DIR = Path(os.getenv("IMAGE_DIR") or (DATA_DIR / "encrypted_images")).expanduser()
+KEY_PATH = Path(os.getenv("ENCRYPTION_KEY_PATH") or (DATA_DIR / "image.key")).expanduser()
+
+INITIAL_ADMIN_USERNAME = os.getenv("INITIAL_ADMIN_USERNAME", "admin")
+INITIAL_ADMIN_PASSWORD = os.getenv("INITIAL_ADMIN_PASSWORD", "ChangeMe123!")
+
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 IMAGE_DIR.mkdir(parents=True, exist_ok=True)
+DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+KEY_PATH.parent.mkdir(parents=True, exist_ok=True)
