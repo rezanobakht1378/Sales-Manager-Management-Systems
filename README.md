@@ -418,6 +418,10 @@ pyinstaller --noconfirm --windowed \
     --add-data "assets;assets" \
     main.py
 ```
+or
+```bash
+pyinstaller --noconfirm --clean --windowed --onedir --name SalesManager --collect-all PySide6 --collect-all matplotlib main.py
+```
 
 The executable distribution will be generated under:
 

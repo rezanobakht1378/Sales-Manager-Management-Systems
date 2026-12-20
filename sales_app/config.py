@@ -1,9 +1,14 @@
 from pathlib import Path
 import os
+import sys
 from dotenv import load_dotenv
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(PROJECT_DIR / ".env")
+
+RESOURCE_DIR = Path(getattr(sys, "_MEIPASS", PROJECT_DIR))
+FONT_PATH = RESOURCE_DIR / "assets" / "Vazirmatn-Regular.ttf"
+FONT_BOLD_PATH = RESOURCE_DIR / "assets" / "Vazirmatn-Bold.ttf"
 
 APP_NAME = os.getenv("APP_NAME", "SalesManager")
 DEFAULT_DATA_DIR = Path(os.getenv("LOCALAPPDATA", Path.home())) / APP_NAME
