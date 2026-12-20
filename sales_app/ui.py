@@ -2,16 +2,16 @@ import sys, os, tempfile
 from datetime import date
 from PySide6.QtWidgets import *
 from PySide6.QtCore import Qt
-from PySide6.QtGui import QPixmap, QAction
+from PySide6.QtGui import QPixmap, QAction, QFont, QFontDatabase
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg
 from matplotlib.figure import Figure
 from . import db
-from .config import DATA_DIR
+from .config import DATA_DIR, FONT_PATH, FONT_BOLD_PATH
 from .security import encrypt_image, decrypt_image
 from .services import calculate_target, period_range, summary, employee_report, export_excel, export_pdf
 
 STYLE = """
-QWidget { font-family: Tahoma; font-size: 10pt; color:#24332e; }
+QWidget { font-family: Vazirmatn; font-size: 10pt; color:#24332e; }
 QMainWindow { background:#f3f6f4; }
 QPushButton { background:#176b52; color:white; border:0; border-radius:7px; padding:9px 16px; }
 QPushButton:hover { background:#12543f; }
@@ -221,7 +221,13 @@ class MainWindow(QMainWindow):
 
 def run_app():
     db.init_db()
-    app=QApplication(sys.argv); app.setStyleSheet(STYLE)
+    app=QApplication(sys.argv)
+    font_ids=[QFontDatabase.addApplicationFont(str(FONT_PATH)),
+              QFontDatabase.addApplicationFont(str(FONT_BOLD_PATH))]
+    if -1 in font_ids:
+        raise RuntimeError("Vazirmatn font could not be loaded.")
+    font_family=QFontDatabase.applicationFontFamilies(font_ids[0])[0]
+    app.setFont(QFont(font_family,10)); app.setStyleSheet(STYLE)
     login=LoginDialog()
     if login.exec()!=QDialog.Accepted: return
     window=MainWindow(); window.show()

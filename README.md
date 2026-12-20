@@ -82,7 +82,7 @@ Generate reports for a selected date range.
 **PDF (.pdf)**
 - Employee performance report.
 - Sales and target summaries.
-- Persian text support when a compatible font is available.
+- Persian text support using the bundled Vazirmatn font.
 
 ---
 
@@ -114,6 +114,8 @@ sales_desktop_fa/
 ├── requirements.txt
 ├── README.md
 ├── .env.example
+├── assets/
+│   └── Vazirmatn-Regular.ttf
 │
 └── sales_app/
     ├── __init__.py
@@ -394,7 +396,7 @@ Export a printable performance report:
 گزارش-فروش.pdf
 ```
 
-For proper Persian text rendering, ensure a suitable Persian-compatible TrueType font is installed. The application currently checks common Windows and Linux font locations.
+The application bundles Vazirmatn for consistent Persian text rendering in the interface and PDF reports.
 
 ---
 
@@ -413,6 +415,7 @@ pyinstaller --noconfirm --windowed \
     --name SalesManager \
     --collect-all PySide6 \
     --collect-all matplotlib \
+    --add-data "assets;assets" \
     main.py
 ```
 
@@ -457,7 +460,7 @@ You can override the storage directory using `DATA_DIR` in `.env`.
 - No automatic cloud backup.
 - The current date picker uses Gregorian dates; full Shamsi calendar integration remains future work.
 - Encryption key protection can be strengthened using Windows DPAPI or Credential Manager.
-- PDF Persian rendering depends on an available compatible font.
+- PDF Persian rendering uses the bundled Vazirmatn font.
 - Full end-to-end testing of the packaged Windows executable is still required.
 
 ---

@@ -9,6 +9,7 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from . import db
+from .config import FONT_PATH, FONT_BOLD_PATH
 
 def calculate_target(price: int) -> int:
     if price > 7_000_000:
@@ -64,13 +65,15 @@ def export_excel(path,start,end):
 def export_pdf(path,start,end):
     styles=getSampleStyleSheet()
     font_candidates=[
-        Path("C:/Windows/Fonts/tahoma.ttf"),Path("C:/Windows/Fonts/arial.ttf"),
+        FONT_PATH,Path("C:/Windows/Fonts/tahoma.ttf"),Path("C:/Windows/Fonts/arial.ttf"),
         Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")]
     font=next((p for p in font_candidates if p.exists()),None)
     if font:
         pdfmetrics.registerFont(TTFont("Persian",str(font)))
+        bold_font=FONT_BOLD_PATH if FONT_BOLD_PATH.exists() else font
+        pdfmetrics.registerFont(TTFont("Persian-Bold",str(bold_font)))
         style=ParagraphStyle("Persian",parent=styles["Normal"],fontName="Persian",fontSize=9,leading=14)
-        title=ParagraphStyle("TitleFa",parent=style,fontSize=15,leading=20)
+        title=ParagraphStyle("TitleFa",parent=style,fontName="Persian-Bold",fontSize=15,leading=20)
     else:
         style=styles["Normal"]; title=styles["Title"]
     def rtl(s):
